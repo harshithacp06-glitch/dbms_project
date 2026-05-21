@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personal Calendar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <div>
+        <h1>Personal Calendar</h1>
+        <p>Quickly view your task summary and add new tasks in one place.</p>
+      </div>
+      <button id="openFormButton" class="btn primary">New task</button>
+    </header>
+
+    <div id="messageBanner" class="toast hidden"></div>
+
+    <section class="card summary-card">
+      <h2>Summary</h2>
+      <div class="summary-grid">
+        <div id="summaryTotalItem" class="summary-item clickable" data-type="total">
+          <span>Total tasks</span>
+          <strong id="summaryTotal">0</strong>
+        </div>
+        <div id="summaryPendingItem" class="summary-item clickable" data-type="pending">
+          <span>Pending</span>
+          <strong id="summaryPending">0</strong>
+        </div>
+        <div id="summaryProgressItem" class="summary-item clickable" data-type="progress">
+          <span>In progress</span>
+          <strong id="summaryProgress">0</strong>
+        </div>
+        <div id="summaryCompletedItem" class="summary-item clickable" data-type="completed">
+          <span>Completed</span>
+          <strong id="summaryCompleted">0</strong>
+        </div>
+        <div id="summaryUpcomingItem" class="summary-item full-width clickable" data-type="upcoming">
+          <span>Due soon</span>
+          <strong id="summaryUpcoming">0</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="card tasks-card">
+      <div class="tasks-header">
+        <h2>Tasks</h2>
+        <input id="searchInput" type="search" placeholder="Search tasks...">
+      </div>
+      <div id="tasksContainer"></div>
+    </section>
+  </div>
+
+  <div class="modal hidden" id="taskModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modalTitle">Add a new task</h2>
+        <button class="modal-close" id="closeModalButton" type="button">×</button>
+      </div>
+
+      <form id="taskForm">
+        <input type="hidden" id="taskId">
+
+        <label>
+          Task title
+          <input type="text" id="title" placeholder="Enter a title" required>
+        </label>
+
+        <label>
+          Description
+          <textarea id="description" rows="4" placeholder="Describe the task"></textarea>
+        </label>
+
+        <div class="field-row">
+          <label>
+            Due date
+            <input type="date" id="dueDate">
+          </label>
+          <label>
+            Status
+            <select id="status">
+              <option value="Pending">Pending</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn primary" type="submit">Save task</button>
+          <button class="btn secondary" type="button" id="cancelEdit">Close</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="summaryModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="summaryModalTitle">Tasks</h2>
+        <button class="modal-close" id="closeSummaryModal" type="button">×</button>
+      </div>
+      <div id="summaryListContainer"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
